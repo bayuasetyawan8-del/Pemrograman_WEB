@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#10162f">
+  <title>Masuk — FlipPlay</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/styles.css">
+  <script type="module" src="assets/js/auth.js"></script>
+</head>
+<body class="auth-page"><div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">F</span><span>flip<span class="brand-accent">play</span></span></a><nav class="main-nav"><a href="index.html">Beranda</a></nav><div class="header-actions"><a class="button button-quiet button-small" href="register.html">Buat akun</a></div></header>
+  <main class="auth-layout section-shell"><section class="auth-aside"><span class="eyebrow">WELCOME BACK</span><h1>Cerita favoritmu <span class="gradient-text">menunggumu.</span></h1><p>Masuk untuk melanjutkan pengalaman FlipPlay dan mengakses fitur sesuai akunmu.</p><div class="auth-aside-note"><span>✦</span><span>Jelajahi, simpan, dan kelola koleksi cerita.</span></div></section>
+    <section class="auth-card"><div class="auth-card-heading"><span class="eyebrow">FLIPPLAY ACCOUNT</span><h2>Masuk ke akun</h2><p>Gunakan email dan kata sandi yang sudah terdaftar.</p></div>
+      <form id="login-form" novalidate>
+        <label class="form-field"><span>Email</span><input name="email" type="email" placeholder="nama@email.com" autocomplete="email" required><small class="field-error" data-error-for="email"></small></label>
+        <label class="form-field"><span>Kata sandi</span><input name="password" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" required><small class="field-error" data-error-for="password"></small></label>
+        <div id="form-message" class="form-message" role="alert"></div>
+        <button class="button button-primary button-wide" type="submit"><span class="button-label">Masuk</span><span class="button-spinner hidden"></span></button>
+      </form>
+      <p class="auth-switch">Belum memiliki akun? <a href="register.html">Daftar sekarang</a></p>
+      <div class="demo-hint"><strong>Akun demo creator</strong><span>creator@flipplay.test</span><span>Password: password123</span></div>
+    </section>
+  </main>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body></html>

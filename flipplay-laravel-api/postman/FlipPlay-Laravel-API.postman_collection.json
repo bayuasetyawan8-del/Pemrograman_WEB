@@ -1,0 +1,1230 @@
+{
+ "info": {
+  "name": "FlipPlay API - Demo Modul 5",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base_url",
+   "value": "http://127.0.0.1:8000/api"
+  },
+  {
+   "key": "user_token",
+   "value": ""
+  },
+  {
+   "key": "creator_token",
+   "value": ""
+  },
+  {
+   "key": "user_id",
+   "value": ""
+  },
+  {
+   "key": "created_media_id",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "1. Auth",
+   "item": [
+    {
+     "name": "Register, role diabaikan (201)",
+     "request": {
+      "method": "POST",
+      "url": "{{base_url}}/auth/register",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "noauth"
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"Demo User\",\n  \"email\": \"demo@flipplay.test\",\n  \"password\": \"password123\",\n  \"role\": \"creator\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 201', () => pm.response.to.have.status(201));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Register email duplikat (422)",
+     "request": {
+      "method": "POST",
+      "url": "{{base_url}}/auth/register",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "noauth"
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"Demo User\",\n  \"email\": \"demo@flipplay.test\",\n  \"password\": \"password123\",\n  \"role\": \"creator\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 422', () => pm.response.to.have.status(422));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Login user (200)",
+     "request": {
+      "method": "POST",
+      "url": "{{base_url}}/auth/login",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "noauth"
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"demo@flipplay.test\",\n  \"password\": \"password123\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 200', () => pm.response.to.have.status(200));",
+         "if (pm.response.code === 200) pm.collectionVariables.set('user_token', pm.response.json().token);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Login user: simpan ID (200)",
+     "request": {
+      "method": "POST",
+      "url": "{{base_url}}/auth/login",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "noauth"
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"demo@flipplay.test\",\n  \"password\": \"password123\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 200', () => pm.response.to.have.status(200));",
+         "if (pm.response.code === 200) pm.collectionVariables.set('user_id', pm.response.json().data.id);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Login creator (200)",
+     "request": {
+      "method": "POST",
+      "url": "{{base_url}}/auth/login",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "noauth"
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"creator@flipplay.test\",\n  \"password\": \"password123\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 200', () => pm.response.to.have.status(200));",
+         "if (pm.response.code === 200) pm.collectionVariables.set('creator_token', pm.response.json().token);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Login password salah (401)",
+     "request": {
+      "method": "POST",
+      "url": "{{base_url}}/auth/login",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "noauth"
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"email\": \"demo@flipplay.test\",\n  \"password\": \"salah123\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 401', () => pm.response.to.have.status(401));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Me (200)",
+     "request": {
+      "method": "GET",
+      "url": "{{base_url}}/auth/me",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{user_token}}"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Me tanpa token (401)",
+     "request": {
+      "method": "GET",
+      "url": "{{base_url}}/auth/me",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "noauth"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 401', () => pm.response.to.have.status(401));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "2. Public",
+   "item": [
+    {
+     "name": "List media (200)",
+     "request": {
+      "method": "GET",
+      "url": "{{base_url}}/media",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "noauth"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Detail media (200)",
+     "request": {
+      "method": "GET",
+      "url": "{{base_url}}/media/1",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "noauth"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Media tidak ada (404)",
+     "request": {
+      "method": "GET",
+      "url": "{{base_url}}/media/9999",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "noauth"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 404', () => pm.response.to.have.status(404));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "3. Creator Studio",
+   "item": [
+    {
+     "name": "List (200)",
+     "request": {
+      "method": "GET",
+      "url": "{{base_url}}/creator/media",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{creator_token}}"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Tanpa token (401)",
+     "request": {
+      "method": "GET",
+      "url": "{{base_url}}/creator/media",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "noauth"
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 401', () => pm.response.to.have.status(401));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Role user ditolak (403)",
+     "request": {
+      "method": "GET",
+      "url": "{{base_url}}/creator/media",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{user_token}}"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 403', () => pm.response.to.have.status(403));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Tambah + thumbnail: pilih file (201)",
+     "request": {
+      "method": "POST",
+      "url": "{{base_url}}/creator/media",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{creator_token}}"
+        }
+       ]
+      },
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "code",
+         "type": "text",
+         "value": "VID100"
+        },
+        {
+         "key": "title",
+         "type": "text",
+         "value": "Media Demo"
+        },
+        {
+         "key": "type",
+         "type": "text",
+         "value": "video"
+        },
+        {
+         "key": "genre",
+         "type": "text",
+         "value": "Adventure"
+        },
+        {
+         "key": "category",
+         "type": "text",
+         "value": "anime"
+        },
+        {
+         "key": "duration",
+         "type": "text",
+         "value": "24 menit"
+        },
+        {
+         "key": "thumbnail",
+         "type": "file",
+         "src": []
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 201', () => pm.response.to.have.status(201));",
+         "if (pm.response.code === 201) pm.collectionVariables.set('created_media_id', pm.response.json().data.id);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Tambah data kosong (422)",
+     "request": {
+      "method": "POST",
+      "url": "{{base_url}}/creator/media",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{creator_token}}"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 422', () => pm.response.to.have.status(422));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "File bukan gambar: pilih PDF (422)",
+     "request": {
+      "method": "POST",
+      "url": "{{base_url}}/creator/media",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{creator_token}}"
+        }
+       ]
+      },
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "code",
+         "type": "text",
+         "value": "VID101"
+        },
+        {
+         "key": "title",
+         "type": "text",
+         "value": "Salah File"
+        },
+        {
+         "key": "type",
+         "type": "text",
+         "value": "video"
+        },
+        {
+         "key": "genre",
+         "type": "text",
+         "value": "Adventure"
+        },
+        {
+         "key": "category",
+         "type": "text",
+         "value": "anime"
+        },
+        {
+         "key": "duration",
+         "type": "text",
+         "value": "24 menit"
+        },
+        {
+         "key": "thumbnail",
+         "type": "file",
+         "src": []
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 422', () => pm.response.to.have.status(422));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Tambah oleh user (403)",
+     "request": {
+      "method": "POST",
+      "url": "{{base_url}}/creator/media",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{user_token}}"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 403', () => pm.response.to.have.status(403));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Detail (200)",
+     "request": {
+      "method": "GET",
+      "url": "{{base_url}}/creator/media/{{created_media_id}}",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{creator_token}}"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Update + thumbnail: pilih file (200)",
+     "request": {
+      "method": "POST",
+      "url": "{{base_url}}/creator/media/{{created_media_id}}",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{creator_token}}"
+        }
+       ]
+      },
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "_method",
+         "type": "text",
+         "value": "PATCH"
+        },
+        {
+         "key": "title",
+         "type": "text",
+         "value": "Media Demo Baru"
+        },
+        {
+         "key": "thumbnail",
+         "type": "file",
+         "src": []
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Update oleh user (403)",
+     "request": {
+      "method": "PATCH",
+      "url": "{{base_url}}/creator/media/{{created_media_id}}",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{user_token}}"
+        }
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"title\": \"X\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 403', () => pm.response.to.have.status(403));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Hapus oleh user (403)",
+     "request": {
+      "method": "DELETE",
+      "url": "{{base_url}}/creator/media/{{created_media_id}}",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{user_token}}"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 403', () => pm.response.to.have.status(403));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Hapus (204)",
+     "request": {
+      "method": "DELETE",
+      "url": "{{base_url}}/creator/media/{{created_media_id}}",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{creator_token}}"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 204', () => pm.response.to.have.status(204));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Hapus ulang (404)",
+     "request": {
+      "method": "DELETE",
+      "url": "{{base_url}}/creator/media/{{created_media_id}}",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{creator_token}}"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 404', () => pm.response.to.have.status(404));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "4. Koleksi",
+   "item": [
+    {
+     "name": "Profil sendiri (200)",
+     "request": {
+      "method": "GET",
+      "url": "{{base_url}}/users/{{user_id}}",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{user_token}}"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Profil orang lain (403)",
+     "request": {
+      "method": "GET",
+      "url": "{{base_url}}/users/1",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{user_token}}"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 403', () => pm.response.to.have.status(403));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Tambah koleksi (201)",
+     "request": {
+      "method": "POST",
+      "url": "{{base_url}}/users/{{user_id}}/collection/1",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{user_token}}"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 201', () => pm.response.to.have.status(201));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Duplikat (409)",
+     "request": {
+      "method": "POST",
+      "url": "{{base_url}}/users/{{user_id}}/collection/1",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{user_token}}"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 409', () => pm.response.to.have.status(409));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Lihat koleksi (200)",
+     "request": {
+      "method": "GET",
+      "url": "{{base_url}}/users/{{user_id}}/collection",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{user_token}}"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Hapus koleksi (200)",
+     "request": {
+      "method": "DELETE",
+      "url": "{{base_url}}/users/{{user_id}}/collection/1",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{user_token}}"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Hapus lagi (404)",
+     "request": {
+      "method": "DELETE",
+      "url": "{{base_url}}/users/{{user_id}}/collection/1",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{user_token}}"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 404', () => pm.response.to.have.status(404));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "5. Logout",
+   "item": [
+    {
+     "name": "Logout (200)",
+     "request": {
+      "method": "POST",
+      "url": "{{base_url}}/auth/logout",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{user_token}}"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 200', () => pm.response.to.have.status(200));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Token lama ditolak (401)",
+     "request": {
+      "method": "GET",
+      "url": "{{base_url}}/auth/me",
+      "header": [
+       {
+        "key": "Accept",
+        "value": "application/json"
+       }
+      ],
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{user_token}}"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "exec": [
+         "pm.test('status 401', () => pm.response.to.have.status(401));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

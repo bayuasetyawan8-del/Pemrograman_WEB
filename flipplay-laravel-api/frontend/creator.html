@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#10162f">
+  <title>Creator Studio — FlipPlay</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/styles.css">
+  <script type="module" src="assets/js/creator.js"></script>
+</head>
+<body><div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">F</span><span>flip<span class="brand-accent">play</span></span></a><nav class="main-nav"><a href="index.html">Beranda</a><a class="active" href="creator.html">Creator Studio</a></nav><div class="header-actions"><span id="account-name" class="account-name"></span><button id="logout-button" class="button button-quiet button-small" type="button">Keluar</button></div></header>
+  <main id="creator-content" class="creator-main section-shell hidden">
+    <section class="creator-heading"><div><span class="eyebrow">CREATOR WORKSPACE</span><h1>Creator <span class="gradient-text">Studio.</span></h1><p>Kelola konten FlipPlay, tambahkan cerita baru, dan perbarui koleksi yang tersedia.</p></div><div class="creator-stat"><span id="creator-total">—</span><small>Konten terdaftar</small></div></section>
+    <div class="creator-layout">
+      <section class="creator-form-card">
+        <div class="panel-heading"><div><span class="eyebrow">CONTENT MANAGER</span><h2 id="form-title">Tambah konten</h2></div><span class="panel-icon">＋</span></div>
+        <p class="panel-description">Isi detail konten. Thumbnail dapat diunggah dalam format JPG, PNG, atau WEBP (maksimal 2 MB).</p>
+        <form id="media-form" novalidate>
+          <div class="form-grid">
+            <label class="form-field"><span>Kode media *</span><input name="code" type="text" maxlength="20" placeholder="VID003" required><small class="field-error" data-error-for="code"></small></label>
+            <label class="form-field"><span>Judul media *</span><input name="title" type="text" maxlength="255" placeholder="Judul konten" required><small class="field-error" data-error-for="title"></small></label>
+            <label class="form-field"><span>Jenis media *</span><select name="type" id="media-type" required><option value="video">Video</option><option value="digital_reading">Digital reading</option></select><small class="field-error" data-error-for="type"></small></label>
+            <label class="form-field"><span>Genre *</span><input name="genre" type="text" maxlength="100" placeholder="Fantasy, Action, Romance…" required><small class="field-error" data-error-for="genre"></small></label>
+          </div>
+          <div id="video-fields" class="conditional-fields">
+            <div class="subsection-label">Detail video</div>
+            <div class="form-grid">
+              <label class="form-field"><span>Kategori *</span><select name="category"><option value="anime">Anime</option><option value="drama">Drama</option></select><small class="field-error" data-error-for="category"></small></label>
+              <label class="form-field"><span>Durasi *</span><input name="duration" type="text" placeholder="24 menit"><small class="field-error" data-error-for="duration"></small></label>
+              <label class="form-field form-field-full"><span>Resolusi</span><input name="resolution" type="text" placeholder="1080p"><small class="field-error" data-error-for="resolution"></small></label>
+            </div>
+          </div>
+          <div id="reading-fields" class="conditional-fields hidden">
+            <div class="subsection-label">Detail digital reading</div>
+            <div class="form-grid">
+              <label class="form-field"><span>Jenis bacaan *</span><select name="reading_type"><option value="manga">Manga</option><option value="light_novel">Light novel</option></select><small class="field-error" data-error-for="reading_type"></small></label>
+              <label class="form-field"><span>Jumlah halaman *</span><input name="total_pages" type="number" min="1" placeholder="45"><small class="field-error" data-error-for="total_pages"></small></label>
+              <label class="form-field form-field-full"><span>Volume *</span><input name="volume" type="number" min="1" placeholder="1"><small class="field-error" data-error-for="volume"></small></label>
+            </div>
+          </div>
+          <label class="form-field"><span>Deskripsi</span><textarea name="description" rows="3" maxlength="2000" placeholder="Tuliskan deskripsi singkat konten…"></textarea><small class="field-error" data-error-for="description"></small></label>
+          <label class="form-field"><span>Cover / thumbnail</span><input name="thumbnail" type="file" accept="image/jpeg,image/png,image/webp"><small class="field-hint">Opsional saat membuat atau mengedit. Maksimal 2 MB.</small><small class="field-error" data-error-for="thumbnail"></small></label>
+          <div id="form-message" class="form-message" role="alert"></div>
+          <div class="form-actions"><button id="submit-media" class="button button-primary" type="submit"><span class="button-label">Simpan konten</span><span class="button-spinner hidden"></span></button><button id="cancel-edit" class="button button-quiet hidden" type="button">Batal edit</button></div>
+        </form>
+      </section>
+      <section class="creator-list-section">
+        <div class="panel-heading creator-list-heading"><div><span class="eyebrow">YOUR LIBRARY</span><h2>Konten terkelola</h2></div><button id="refresh-media" class="button button-outline button-small" type="button">↻ Muat ulang</button></div>
+        <div id="creator-status" class="status-message" role="status" aria-live="polite"></div>
+        <div id="creator-media-list" class="creator-media-list"></div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer section-shell"><a class="brand brand-footer" href="index.html"><span class="brand-mark">F</span><span>flip<span class="brand-accent">play</span></span></a><p>Creator Studio · FlipPlay</p><span>© 2026 FlipPlay</span></footer>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body></html>

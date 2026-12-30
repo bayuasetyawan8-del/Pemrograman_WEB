@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10162f">
+  <meta name="description" content="FlipPlay - jelajahi katalog tontonan dan bacaan digital.">
+  <title>FlipPlay — Temukan Cerita Favoritmu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script type="module" src="assets/js/home.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="FlipPlay beranda"><span class="brand-mark">F</span><span>flip<span class="brand-accent">play</span></span></a>
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <a class="active" href="index.html">Beranda</a>
+      <a id="creator-nav" class="hidden" href="creator.html">Creator Studio</a>
+    </nav>
+    <div class="header-actions">
+      <span id="account-name" class="account-name hidden"></span>
+      <a id="login-link" class="button button-quiet button-small" href="login.html">Masuk</a>
+      <a id="register-link" class="button button-primary button-small" href="register.html">Daftar</a>
+      <button id="logout-button" class="button button-quiet button-small hidden" type="button">Keluar</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section-shell">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT STORY STARTS HERE</span>
+        <h1>Temukan cerita yang <span class="gradient-text">membuatmu</span> betah.</h1>
+        <p>Jelajahi pilihan anime, drama, manga, dan light novel dalam satu tempat. Temukan tontonan atau bacaan berikutnya di FlipPlay.</p>
+        <a class="button button-primary hero-cta" href="#katalog">Jelajahi katalog <span aria-hidden="true">↘</span></a>
+        <div class="hero-footnote"><span class="mini-orb">✦</span> Satu tempat untuk cerita favoritmu</div>
+      </div>
+      <div class="hero-art" aria-label="Ilustrasi dekoratif FlipPlay">
+        <div class="art-glow"></div>
+        <div class="art-card art-card-back"><span>READ</span><strong>New<br>worlds.</strong><small>Stories to explore</small></div>
+        <div class="art-card art-card-front"><span class="art-play">▶</span><small>NOW DISCOVERING</small><strong>Beyond<br>the frame.</strong><div class="art-progress"><i></i></div></div>
+        <div class="floating-star star-a">✦</div><div class="floating-star star-b">✧</div>
+      </div>
+    </section>
+
+    <section id="katalog" class="catalog-section section-shell">
+      <div class="section-heading">
+        <div><span class="eyebrow">THE COLLECTION</span><h2>Jelajahi katalog</h2><p>Pilih cerita berdasarkan judul, jenis, atau genre.</p></div>
+        <div id="catalog-count" class="catalog-count">Memuat katalog…</div>
+      </div>
+      <form id="filter-form" class="filter-bar">
+        <label class="search-field"><span aria-hidden="true">⌕</span><input id="search-input" name="search" type="search" placeholder="Cari judul media…" autocomplete="off"></label>
+        <label class="select-field"><span class="field-caption">Jenis</span><select id="type-filter" name="type"><option value="">Semua jenis</option><option value="video">Video</option><option value="digital_reading">Digital reading</option></select></label>
+        <label class="select-field"><span class="field-caption">Genre</span><input id="genre-filter" name="genre" type="text" placeholder="Semua genre"></label>
+        <button class="button button-outline" type="submit">Terapkan filter</button>
+        <button id="reset-filter" class="button button-quiet" type="button" aria-label="Reset filter">Reset</button>
+      </form>
+      <div id="catalog-status" class="status-message" role="status" aria-live="polite"></div>
+      <div id="media-grid" class="media-grid"></div>
+      <div id="pagination" class="pagination hidden"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-shell"><a class="brand brand-footer" href="index.html"><span class="brand-mark">F</span><span>flip<span class="brand-accent">play</span></span></a><p>Temukan cerita. Mulai petualangan baru.</p><span>© 2026 FlipPlay</span></footer>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
